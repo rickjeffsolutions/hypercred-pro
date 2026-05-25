@@ -1,0 +1,88 @@
+# hypercred-pro .gitignore
+# started from github's node template, hacked to pieces since then
+# last touched: me, angry, 11:47pm -- reza kept committing his .env AGAIN
+
+# === dependencies ===
+node_modules/
+.pnp
+.pnp.js
+vendor/
+.bundle/
+
+# === build output ===
+dist/
+build/
+out/
+.next/
+.nuxt/
+.output/
+*.tsbuildinfo
+
+# === env / secrets -- POR FAVOR no commitear esto ===
+.env
+.env.*
+!.env.example
+.env.local
+.env.staging
+.env.production
+secrets.json
+config/local.yml
+config/secrets.yml
+# Reza I swear to god if you commit credentials.json one more time
+credentials.json
+service-account*.json
+
+# === logs ===
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# === test / coverage ===
+coverage/
+.nyc_output/
+test-results/
+*.lcov
+
+# === OS junk ===
+.DS_Store
+Thumbs.db
+desktop.ini
+ehthumbs.db
+# windows people on this team... je comprends pas pourquoi
+
+# === editors ===
+.vscode/
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+*~
+.project
+.classpath
+
+# === local dev / docker ===
+docker-compose.override.yml
+.dockerignore.local
+*.local
+
+# === cert / compliance engine artifacts ===
+# don't ever commit these -- medicare audit trail stuff, HIPAA adjacent
+cert_cache/
+compliance_snapshots/
+audit_exports/
+tmp_cert_pulls/
+*.cert.tmp
+parsed_npi_dump*.json
+
+# === misc ===
+.cache/
+.parcel-cache/
+.turbo/
+*.pid
+*.seed
+*.pid.lock
+.grunt/
+# TODO: ask Fatima if we still need the /reports/raw dir excluded or if that moved to S3
